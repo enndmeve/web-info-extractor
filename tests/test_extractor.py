@@ -95,7 +95,9 @@ def test_http_failure(get):
 )
 def test_cli_error(url, message, monkeypatch, capsys):
     if url == BASE:
-        monkeypatch.setattr(requests, "get", Mock(side_effect=requests.Timeout(message)))
+        monkeypatch.setattr(
+            requests, "get", Mock(side_effect=requests.Timeout(message))
+        )
     monkeypatch.setattr(sys, "argv", ["web-info-extractor", url])
     with pytest.raises(SystemExit) as error:
         main()
