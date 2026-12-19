@@ -1,13 +1,16 @@
 [project]
 name = "web-info-extractor"
 version = "0.1.0"
-description = "Add your description here"
+description = "Extract the title and unique HTTP links from a web page"
 readme = "README.md"
 authors = [
     { name = "enndmeve", email = "356795425+enndmeve@users.noreply.github.com" }
 ]
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "requests>=2.34.2",
+]
 
 [project.scripts]
 web-info-extractor = "web_info_extractor:main"
